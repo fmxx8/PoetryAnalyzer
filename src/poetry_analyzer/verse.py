@@ -29,6 +29,14 @@ class VerseLine:
 class Poem:
 
     def __init__(self, text):
+
+        if not isinstance(text, str):
+                    raise TypeError("Тип данных не поддерживается")
+
+        if not text.strip():
+            raise ValueError("Текст не должен быть пустым")
+
+        
         self.text = text
         self.stanzas = []
         current_stanza = []
