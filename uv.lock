@@ -133,6 +133,15 @@ wheels = [
 ]
 
 [[package]]
+name = "conllu"
+version = "6.1.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/80/4c/3dba75d351e56470a61091c2a8b6db0e294dc16fab5d84f08036661cf67d/conllu-6.1.1.tar.gz", hash = "sha256:9e844493ddb0f2d821290045ec4a087d3e8ad97b93eb22f113e2e157d79e3335", size = 35301, upload-time = "2026-11-12T22:12:00.814Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cb/ed/81290dc847515dfcb1257a2882cd5e3e66d07bcc3858fbd9e6d9b1ede926/conllu-6.1.1-py3-none-any.whl", hash = "sha256:60d56aa103911d1a016f6b90acf4cd08808c32e706157b905cafe05ee92c0b37", size = 17376, upload-time = "2026-11-12T22:11:59.861Z" },
+]
+
+[[package]]
 name = "contourpy"
 version = "1.4.0"
 source = { registry = "https://pypi.org/simple" }
@@ -760,7 +769,9 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "conllu" },
     { name = "ipykernel" },
+    { name = "pandas" },
 ]
 
 [package.metadata]
@@ -773,7 +784,11 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-dev = [{ name = "ipykernel", specifier = ">=7.4.0" }]
+dev = [
+    { name = "conllu", specifier = ">=6.1.1" },
+    { name = "ipykernel", specifier = ">=7.4.0" },
+    { name = "pandas", specifier = ">=3.1.2" },
+]
 
 [[package]]
 name = "prompt-toolkit"

@@ -2,6 +2,7 @@ import unittest
 
 from poetry_analyzer.verse import Poem, VerseLine
 from poetry_analyzer.stresses import DictionaryStressPredictor
+from poetry_analyzer.verse import UnsupportedScriptError
 
 class TestPoem(unittest.TestCase):
 
@@ -44,3 +45,19 @@ class TestVerseLine(unittest.TestCase):
             scheme.stresses,
             (1, None, None, 0, 1, 0, 0)
         )
+
+class TestPoemOperations(unittest.TestCase):
+
+    def test_poem_addition(self):
+        first = Poem("Буря мглою небо кроет")
+        second = Poem("Вихри снежные крутя")
+
+        result = first + second
+
+        self.assertIsInstance(result, Poem)
+        self.assertEqual(len(result), 2)
+        self.assertEqual(len(result.stanzas), 2)
+
+    def test_unsupported_script(self):
+        with self.assertRaises(UnsupportedScriptError):
+            VerseLine("Hello world")

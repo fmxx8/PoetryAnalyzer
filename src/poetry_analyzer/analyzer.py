@@ -1,12 +1,11 @@
 from pathlib import Path
+from functools import cached_property
 
 from poetry_analyzer.verse import Poem
-from poetry_analyzer.stresses import (
-    load_stress_dictionary,
-    DictionaryStressPredictor,
-    FallbackStressPredictor,
-)
+from poetry_analyzer.stresses import load_stress_dictionary, DictionaryStressPredictor, FallbackStressPredictor
 from poetry_analyzer.mlstresses import MLStressPredictor
+from poetry_analyzer.rhythm_scheme import RhythmScheme
+from poetry_analyzer.meter import detect_poem_meter, count_poem_feet, format_feet
 
 class PoetryAnalyzer:
     def __init__(self, predictor):
@@ -41,13 +40,27 @@ class PoetryAnalysis:
         self.poem = poem
         self.schemes = schemes
 
-    def format(self, show_text=True):
+    @property
+    def line_schemes(self):
+        return [line_scheme for schemes in self.schemes for line_scheme in schemes]
+
+    @cached_property
+    def meter(self):
+        return detect_poem_meter(self)
+
+    @cached_property
+    def feet(self):
+        return count_poem_feet(self, self.meter)
+
+    def format(self, show_text=True, meter=None):
         stanza_output = []
 
         for stanza, schemes in zip(self.poem.stanzas, self.schemes):
             verse_output = []
 
             for verse, scheme in zip(stanza, schemes):
+                if meter is not None:
+                    scheme = RhythmScheme(scheme, meter)
                 if show_text:
                     verse_output.append(f"{verse.text:<35} {scheme}")
                 else:
@@ -56,3 +69,11 @@ class PoetryAnalysis:
             stanza_output.append('\n'.join(verse_output))
 
         return '\n\n'.join(stanza_output)
+
+    def __str__(self):
+        if self.meter is None:
+            header = "Не удалось установить метр\nЛексическая схема:"
+        else:
+            header = f"Метр: {self.meter.name}\nСтопность: {format_feet(self.feet)}"
+
+        return header + '\n\n' + self.format(meter=self.meter)

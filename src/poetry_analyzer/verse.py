@@ -1,6 +1,6 @@
 import re
-from .rhythm_scheme import RhythmScheme, extract_vowels
-from .stresses import line_stresses
+from .rhythm_scheme import LexicalScheme, extract_vowels
+from .stresses import line_stresses, extract_words
 
 class VerseLine:
     vowels = "аеёиоуыэюя"
@@ -24,7 +24,18 @@ class VerseLine:
         return line_stresses(self.text, predictor)
 
     def get_rhythm_scheme(self, predictor):
-            return RhythmScheme(self.get_lexical_stresses(predictor))
+        return LexicalScheme(self.get_lexical_stresses(predictor))
+
+    def get_word_syllable_counts(self):
+        counts = []
+
+        for word in extract_words(self.text):
+            n = len(extract_vowels(word))
+            counts.extend([n] * n)
+
+        return tuple(counts)
+
+        
 
 class Poem:
 
